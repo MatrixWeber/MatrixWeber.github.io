@@ -8,7 +8,7 @@ Vor dem Bauen, Ergänzen einer Simulation oder lokalen Ansehen: [README.md](READ
 
 - Reines HTML und CSS, alle Dateien von der eigenen Domain. Kein Tracking, keine Cookies, damit kein Einwilligungsbanner nötig ist.
 - Nur Simulationen, kein Profil.
-- Element-Labor und Wolfsrudel sind nur auf Deutsch, die englische Startseite sagt das. Die anderen starten auf Englisch; der Link gibt darum mit `?lang=` die Sprache vor.
+- Wolfsrudel ist nur auf Deutsch, die englische Startseite sagt das. Die anderen starten auf Englisch; der Link gibt darum mit `?lang=` die Sprache vor.
 - Kompakte Kacheln, am Desktop drei in einer Reihe bei höchstens 60rem Seitenbreite. Größere fand Alexander viel zu groß.
 - Der Dunkelmodus folgt dem Gerät (`prefers-color-scheme`), ohne Schalter. Neue Kachelfarben brauchen beide Fassungen in `style.css`.
 
