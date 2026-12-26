@@ -24,18 +24,19 @@ a { color: inherit; }
     align-items: baseline;
     gap: .4rem 2rem;
     width: 100%;
-    max-width: 76rem;
+    max-width: 60rem;
     margin: 0 auto;
     padding: 1.4rem clamp(1.2rem, 3vw, 2.6rem);
 }
 .kopf h1 { font-size: clamp(2rem, 4vw, 3.2rem); }
+.kopf p { order: 1; width: 100%; }
 .kopf nav { margin-left: auto; display: flex; gap: 1.4rem; }
 
 .welten {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
     gap: 1.2rem;
-    max-width: 76rem;
+    max-width: 60rem;
     margin: 0 auto;
     padding: .4rem clamp(1.2rem, 3vw, 2.6rem) 2.6rem;
     list-style: none;
@@ -68,7 +69,9 @@ a { color: inherit; }
 
 .element-labor { --grund: #10231f; --schrift: #e4f3ec; }
 .bienenstaat { --grund: #f3b61f; --schrift: #1d1a10; }
+.erde-ohne { --grund: #14294f; --schrift: #e8effb; }
 .netzwerk-des-lebens { --grund: #4a3566; --schrift: #fbeee0; }
+.wolfsrudel { --grund: #515e30; --schrift: #fbf6e4; }
 .samsara { --grund: #d39274; --schrift: #24120c; }
 
 .fehler { margin: auto; padding: 2rem; }
@@ -79,6 +82,8 @@ a { color: inherit; }
     :focus-visible { outline-color: #8ab8ff; }
     .element-labor { --grund: #1a3b34; }
     .bienenstaat { --grund: #5c430d; --schrift: #fdeec6; }
+    .erde-ohne { --grund: #1c3868; }
+    .wolfsrudel { --grund: #424d26; }
     .samsara { --grund: #6d3f2e; --schrift: #fde7da; }
 }
 @media (max-width: 46rem) {

@@ -11,6 +11,7 @@ declare -A projekte=(
     [bienenstaat]=bienenstaat-3d
     [netzwerk-des-lebens]=netzwerk-des-lebens
     [samsara]=samsara
+    [wolfsrudel]=wolfsrudel-3d
 )
 
 [ $# -gt 0 ] || set -- "${!projekte[@]}"

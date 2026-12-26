@@ -1,6 +1,6 @@
 # alexander-weber.com
 
-Startseite (Deutsch, Englisch) und vier Simulationen als fertige HTML-Dateien. Kein Build für die Startseite, kein Tracking, keine Cookies.
+Startseite (Deutsch, Englisch) und Kacheln zu sechs Simulationen. Element-Labor und Wolfsrudel liegen als fertige HTML-Dateien hier, die anderen vier kommen live aus eigenen Repos von `MatrixWeber`. Kein Build für die Startseite, kein Tracking, keine Cookies.
 
 ## Ansehen
 
@@ -12,7 +12,7 @@ python3 -m http.server 8137 --bind 127.0.0.1   # http://127.0.0.1:8137
 
 ```sh
 ./aktualisieren.sh                # alle testen und neu bauen
-./aktualisieren.sh bienenstaat    # nur eine
+./aktualisieren.sh wolfsrudel     # nur eine
 ```
 
 Die Quellprojekte liegen neben diesem Ordner. Einen anderen Ort gibt `SIMULATIONEN=/pfad` an.
@@ -21,7 +21,7 @@ Die Quellprojekte liegen neben diesem Ordner. Einen anderen Ort gibt `SIMULATION
 
 1. In `aktualisieren.sh` unter `projekte` eintragen und das Skript ausführen.
 2. Vorschaubild als `vorschau/<ordner>.webp` ablegen, etwa 1100 × 730 Pixel.
-3. Kachel in `index.html` und `en/index.html` ergänzen, die Farben in `style.css`. Die Zahl „Vier“ in Einleitung und Beschreibung anpassen.
+3. Kachel in `index.html` und `en/index.html` ergänzen, die Farben in `style.css`. Die Zahl „Sechs“ in Einleitung und Beschreibung anpassen.
 
 ## Veröffentlichen
 

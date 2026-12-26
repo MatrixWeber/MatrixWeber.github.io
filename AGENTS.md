@@ -1,6 +1,6 @@
 # Homepage alexander-weber.com
 
-Private Seite von Alexander Weber: eine Startseite (Deutsch, Englisch) mit Kacheln zu vier Browser-Simulationen. Mit Alexander Deutsch sprechen und Schritte einfach erklären.
+Private Seite von Alexander Weber: eine Startseite (Deutsch, Englisch) mit Kacheln zu sechs Browser-Simulationen. Mit Alexander Deutsch sprechen und Schritte einfach erklären.
 
 Vor dem Bauen, Ergänzen einer Simulation oder lokalen Ansehen: [README.md](README.md) lesen.
 
@@ -8,13 +8,15 @@ Vor dem Bauen, Ergänzen einer Simulation oder lokalen Ansehen: [README.md](READ
 
 - Reines HTML und CSS, alle Dateien von der eigenen Domain. Kein Tracking, keine Cookies, damit kein Einwilligungsbanner nötig ist.
 - Nur Simulationen, kein Profil.
-- Die Simulationen gibt es nur auf Deutsch, die englische Startseite sagt das.
-- Kompakte Kacheln, am Desktop vier in einer Reihe. Größere fand Alexander viel zu groß.
+- Element-Labor und Wolfsrudel sind nur auf Deutsch, die englische Startseite sagt das. Die anderen starten auf Englisch; wo die App `?lang=` kennt, gibt der Link die Sprache vor.
+- Kompakte Kacheln, am Desktop drei in einer Reihe bei höchstens 60rem Seitenbreite. Größere fand Alexander viel zu groß.
 - Der Dunkelmodus folgt dem Gerät (`prefers-color-scheme`), ohne Schalter. Neue Kachelfarben brauchen beide Fassungen in `style.css`.
 
 ## Simulationen ändern
 
-- Die Ordner `element-labor/`, `bienenstaat/`, `netzwerk-des-lebens/` und `samsara/` sind Bauergebnisse. Änderungen gehören in die Quellprojekte neben diesem Ordner, danach `./aktualisieren.sh`.
+- Die Ordner `element-labor/`, `bienenstaat/`, `netzwerk-des-lebens/`, `samsara/` und `wolfsrudel/` sind Bauergebnisse. Änderungen gehören in die Quellprojekte neben diesem Ordner, danach `./aktualisieren.sh`.
+- Ein eigenes Pages-Repo von `MatrixWeber` mit gleichem Namen überdeckt live den Ordner hier. So kommen `/samsara/`, `/netzwerk-des-lebens/` und `/earth-without/` aus ihren eigenen Repos. Für „Erde ohne …“ (Quellordner `erde-ohne`) gibt es hier darum keinen Ordner, lokal führt die Kachel ins Leere.
+- Die Bienen-Kachel führt zu `/bienenstaat-3d/` aus dem eigenen Repo. Der Ordner `bienenstaat/` ist die alte Fassung und bleibt nur für bestehende Links.
 - Nach jedem Neubau prüfen, ob Vorschaubild, Kacheltext in beiden Sprachen und `vorschau/teilen.jpg` noch zur Simulation passen.
 - Bei neuem Logo die Zahl in `/favicon.svg?v=` in allen drei HTML-Dateien erhöhen, sonst zeigen Browser das alte.
 
