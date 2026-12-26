@@ -2,6 +2,7 @@
 @font-face { font-family: "Alegreya Sans"; src: url(/schriften/alegreya-sans-latin-400-normal.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "Alegreya Sans"; font-weight: 700; src: url(/schriften/alegreya-sans-latin-700-normal.woff2) format("woff2"); font-display: swap; }
 
+html { color-scheme: light dark; }
 * { box-sizing: border-box; margin: 0; }
 
 body {
@@ -73,6 +74,13 @@ a { color: inherit; }
 .fehler { margin: auto; padding: 2rem; }
 .fehler h1 { font-size: 2.6rem; margin-bottom: .6rem; }
 
+@media (prefers-color-scheme: dark) {
+    body { background: #121715; color: #ece7da; }
+    :focus-visible { outline-color: #8ab8ff; }
+    .element-labor { --grund: #1a3b34; }
+    .bienenstaat { --grund: #5c430d; --schrift: #fdeec6; }
+    .samsara { --grund: #6d3f2e; --schrift: #fde7da; }
+}
 @media (max-width: 46rem) {
     .kopf nav { margin-left: 0; }
 }
