@@ -1,6 +1,6 @@
 # alexander-weber.com
 
-Startseite (Deutsch, Englisch) und Kacheln zu sechs Simulationen. Element-Labor und Wolfsrudel liegen als fertige HTML-Dateien hier, die anderen vier kommen live aus eigenen Repos von `MatrixWeber`. Kein Build für die Startseite, kein Tracking, keine Cookies.
+Startseite (Deutsch, Englisch) und Kacheln zu sechs Simulationen. Das Element-Labor liegt als fertige HTML-Datei hier, die anderen fünf kommen live aus eigenen Repos von `MatrixWeber`. Kein Build für die Startseite, kein Tracking, keine Cookies.
 
 ## Ansehen
 
