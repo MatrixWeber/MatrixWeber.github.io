@@ -1,19 +1,20 @@
 # Homepage alexander-weber.com
 
-Private Seite von Alexander Weber: eine Startseite (Deutsch, Englisch) mit Kacheln zu sechs Browser-Simulationen. Mit Alexander Deutsch sprechen und Schritte einfach erklären.
+Private Seite von Alexander Weber: eine Startseite (Deutsch, Englisch) mit Kacheln zu sechs Browser-Simulationen und dem Brettspiel Goldrausch. Mit Alexander Deutsch sprechen und Schritte einfach erklären.
 
 Vor dem Bauen, Ergänzen einer Simulation oder lokalen Ansehen: [README.md](README.md) lesen.
 
 ## Entscheidungen
 
 - Reines HTML und CSS, alle Dateien von der eigenen Domain. Kein Tracking, keine Cookies, damit kein Einwilligungsbanner nötig ist.
-- Nur Simulationen, kein Profil.
-- Alle Simulationen starten auf Englisch; der Link gibt darum mit `?lang=` die Sprache vor.
+- Nur Simulationen und Spiele, kein Profil.
+- Alle Simulationen starten auf Englisch; der Link gibt darum mit `?lang=` die Sprache vor. Goldrausch gibt es nur auf Deutsch.
 - Kompakte Kacheln, am Desktop drei in einer Reihe bei höchstens 60rem Seitenbreite. Größere fand Alexander viel zu groß.
 - Der Dunkelmodus folgt dem Gerät (`prefers-color-scheme`), ohne Schalter. Neue Kachelfarben brauchen beide Fassungen in `style.css`.
 
 ## Simulationen ändern
 
+- `goldrausch/` ist der Web-Build des Unity-Projekts, siehe README. Nicht von Hand ändern.
 - Die Ordner `element-labor/`, `bienenstaat/`, `netzwerk-des-lebens/`, `samsara/` und `wolfsrudel/` sind Bauergebnisse. Änderungen gehören in die Quellprojekte neben diesem Ordner, danach `./aktualisieren.sh`.
 - Ein eigenes Pages-Repo von `MatrixWeber` mit gleichem Namen überdeckt live den Ordner hier. So kommen `/samsara/`, `/netzwerk-des-lebens/` und `/earth-without/` aus ihren eigenen Repos. Für „Erde ohne …“ (Quellordner `erde-ohne`) gibt es hier darum keinen Ordner, lokal führt die Kachel ins Leere.
 - Die Kacheln Bienenstaat und Wolfsrudel führen zu `/bienenstaat-3d/` und `/wolfsrudel-3d/` aus den eigenen Repos. Die Ordner `bienenstaat/` und `wolfsrudel/` sind die alten Fassungen und bleiben nur für bestehende Links.

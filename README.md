@@ -1,6 +1,6 @@
 # alexander-weber.com
 
-Startseite (Deutsch, Englisch) und Kacheln zu sechs Simulationen. Das Element-Labor liegt als fertige HTML-Datei hier, die anderen fünf kommen live aus eigenen Repos von `MatrixWeber`. Kein Build für die Startseite, kein Tracking, keine Cookies.
+Startseite (Deutsch, Englisch) und Kacheln zu sechs Simulationen und dem Brettspiel Goldrausch. Das Element-Labor liegt als fertige HTML-Datei hier, die anderen fünf kommen live aus eigenen Repos von `MatrixWeber`. Kein Build für die Startseite, kein Tracking, keine Cookies.
 
 ## Ansehen
 
@@ -23,9 +23,9 @@ Die Quellprojekte liegen neben diesem Ordner. Einen anderen Ort gibt `SIMULATION
 2. Vorschaubild als `vorschau/<ordner>.webp` ablegen, etwa 1100 × 730 Pixel.
 3. Kachel in `index.html` und `en/index.html` ergänzen, die Farben in `style.css`. Die Zahl „Sechs“ in Einleitung und Beschreibung anpassen.
 
-## Goldrausch (Testversion)
+## Goldrausch
 
-`goldrausch/` ist die Web-Version des Unity-Spiels Goldrausch: ohne Kachel auf der Startseite und mit `noindex`. Der Ordner ist ein Bauergebnis. Im Unity-Projekt baut `Tools > Web-Version bauen` ihn neu.
+`goldrausch/` ist die Web-Version des Unity-Spiels Goldrausch, nur auf Deutsch. Der Ordner ist ein Bauergebnis. Im Unity-Projekt baut `Tools > Web-Version bauen` ihn neu, danach den ganzen Ordner ersetzen.
 
 ## Veröffentlichen
 
