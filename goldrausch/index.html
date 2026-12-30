@@ -14,12 +14,16 @@
     #bar { width: min(420px, 70vw); height: 16px; border-radius: 8px; background: #0b1220; overflow: hidden; }
     #fill { width: 0; height: 100%; background: #40a852; }
     #message { max-width: 80vw; text-align: center; color: #c2d4eb; }
+    /* Nur transform: Das dreht sich auch weiter, während das Spiel beim Start den Browser beschäftigt */
+    #coin { width: 64px; height: 64px; border-radius: 50%; background: #ffca3d; border: 6px solid #a86400; box-sizing: border-box; animation: turn 1.4s linear infinite; }
+    @keyframes turn { to { transform: rotateY(360deg); } }
   </style>
 </head>
 <body>
   <canvas id="unity-canvas" tabindex="-1"></canvas>
   <div id="loading">
     <h1>Goldrausch</h1>
+    <div id="coin"></div>
     <div id="bar"><div id="fill"></div></div>
     <div id="message" role="status">Wird geladen ...</div>
   </div>
@@ -29,11 +33,27 @@
     // Die rechte Maustaste dreht die Kamera
     canvas.addEventListener("contextmenu", event => event.preventDefault());
 
+    const loaded = {};
+    function showProgress() {
+      const parts = Object.values(loaded);
+      const done = parts.reduce((sum, p) => sum + p.done, 0), total = parts.reduce((sum, p) => sum + p.total, 0);
+      document.querySelector("#fill").style.width = 95 * done / total + "%";
+      message.textContent = done < total ? `${(done / 1048576).toFixed(1)} von ${(total / 1048576).toFixed(1)} MB geladen` : "Gleich geht es los ...";
+    }
+
+    // Lädt eine gepackte Datei und entpackt sie nebenbei mit dem Browser
+    async function unpack(url, type) {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error("Datei nicht gefunden (" + response.status + ")");
+      const part = loaded[url] = { done: 0, total: Number(response.headers.get("Content-Length")) || 1 };
+      const counter = new TransformStream({ transform(chunk, controller) { part.done += chunk.byteLength; showProgress(); controller.enqueue(chunk); } });
+      return new Response(response.body.pipeThrough(counter).pipeThrough(new DecompressionStream("gzip")), { headers: { "Content-Type": type } });
+    }
+
     const config = {
       arguments: [],
-      dataUrl: "Build/webbuild.data.unityweb",
-      frameworkUrl: "Build/webbuild.framework.js.unityweb",
-      codeUrl: "Build/webbuild.wasm.unityweb",
+      frameworkUrl: "Build/webbuild.framework.js",
+      codeUrl: "Build/webbuild.wasm",
       streamingAssetsUrl: "StreamingAssets",
       companyName: "DefaultCompany",
       productName: "Plaettchenspiel",
@@ -43,6 +63,27 @@
       showBanner: (text, type) => { if (type === "error") fail(text); else console.warn(text); }
     };
 
+    async function start() {
+      if (!("DecompressionStream" in window))
+        throw new Error("Dein Browser ist zu alt. Bitte aktualisiere ihn.");
+
+      // Beide großen Dateien gleichzeitig laden. Den Code übersetzt der Browser schon während des Ladens.
+      const code = unpack(config.codeUrl + ".bin", "application/wasm").then(r => WebAssembly.compileStreaming(r));
+      const data = unpack("Build/webbuild.data.bin", "application/octet-stream").then(r => r.blob());
+      config.instantiateWasm = (imports, ready) => {
+        code.then(module => WebAssembly.instantiate(module, imports).then(instance => ready(instance, module))).catch(error => fail(error.message));
+        return {};
+      };
+
+      config.dataUrl = URL.createObjectURL((await Promise.all([data, code]))[0]);
+      const menuVisible = new Promise(resolve => window.onGameReady = resolve);
+      await createUnityInstance(canvas, config);
+      URL.revokeObjectURL(config.dataUrl);
+      await menuVisible;
+      document.querySelector("#loading").style.display = "none";
+      canvas.focus();
+    }
+
     function fail(text) {
       document.querySelector("#loading").style.display = "flex";
       message.textContent = "Das Spiel konnte nicht gestartet werden: " + text;
@@ -51,12 +92,7 @@
     const script = document.createElement("script");
     script.src = "Build/webbuild.loader.js";
     script.onerror = () => fail("Dateien nicht gefunden.");
-    script.onload = () => createUnityInstance(canvas, config, progress => {
-      document.querySelector("#fill").style.width = 100 * progress + "%";
-    }).then(() => {
-      document.querySelector("#loading").style.display = "none";
-      canvas.focus();
-    }).catch(fail);
+    script.onload = () => start().catch(error => fail(error.message || error));
     document.body.appendChild(script);
   </script>
 </body>
