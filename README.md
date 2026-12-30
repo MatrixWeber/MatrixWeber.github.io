@@ -23,6 +23,10 @@ Die Quellprojekte liegen neben diesem Ordner. Einen anderen Ort gibt `SIMULATION
 2. Vorschaubild als `vorschau/<ordner>.webp` ablegen, etwa 1100 × 730 Pixel.
 3. Kachel in `index.html` und `en/index.html` ergänzen, die Farben in `style.css`. Die Zahl „Sechs“ in Einleitung und Beschreibung anpassen.
 
+## Goldrausch (Testversion)
+
+`goldrausch/` ist die Web-Version des Unity-Spiels Goldrausch: ohne Kachel auf der Startseite und mit `noindex`. Der Ordner ist ein Bauergebnis. Im Unity-Projekt baut `Tools > Web-Version bauen` ihn neu.
+
 ## Veröffentlichen
 
 GitHub Pages liefert den Branch `main` aus. Ein Push auf `main` ist sofort öffentlich.

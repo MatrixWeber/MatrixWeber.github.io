@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <meta name="robots" content="noindex">
+  <title>Goldrausch</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ffca3d' stroke='%23a86400' stroke-width='3'/%3E%3C/svg%3E">
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #131d30; color: #fff; font-family: system-ui, sans-serif; }
+    #unity-canvas { display: block; width: 100%; height: 100%; outline: none; }
+    #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; background: #131d30; }
+    #loading h1 { margin: 0; font-size: clamp(40px, 9vw, 84px); color: #ffca3d; }
+    #bar { width: min(420px, 70vw); height: 16px; border-radius: 8px; background: #0b1220; overflow: hidden; }
+    #fill { width: 0; height: 100%; background: #40a852; }
+    #message { max-width: 80vw; text-align: center; color: #c2d4eb; }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div id="loading">
+    <h1>Goldrausch</h1>
+    <div id="bar"><div id="fill"></div></div>
+    <div id="message" role="status">Wird geladen ...</div>
+  </div>
+  <script>
+    const canvas = document.querySelector("#unity-canvas");
+    const message = document.querySelector("#message");
+    // Die rechte Maustaste dreht die Kamera
+    canvas.addEventListener("contextmenu", event => event.preventDefault());
+
+    const config = {
+      arguments: [],
+      dataUrl: "Build/webbuild.data.unityweb",
+      frameworkUrl: "Build/webbuild.framework.js.unityweb",
+      codeUrl: "Build/webbuild.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "DefaultCompany",
+      productName: "Plaettchenspiel",
+      productVersion: "0.1.0",
+      autoSyncPersistentDataPath: true, // sonst gehen Spielstände beim Schließen verloren
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+      showBanner: (text, type) => { if (type === "error") fail(text); else console.warn(text); }
+    };
+
+    function fail(text) {
+      document.querySelector("#loading").style.display = "flex";
+      message.textContent = "Das Spiel konnte nicht gestartet werden: " + text;
+    }
+
+    const script = document.createElement("script");
+    script.src = "Build/webbuild.loader.js";
+    script.onerror = () => fail("Dateien nicht gefunden.");
+    script.onload = () => createUnityInstance(canvas, config, progress => {
+      document.querySelector("#fill").style.width = 100 * progress + "%";
+    }).then(() => {
+      document.querySelector("#loading").style.display = "none";
+      canvas.focus();
+    }).catch(fail);
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
